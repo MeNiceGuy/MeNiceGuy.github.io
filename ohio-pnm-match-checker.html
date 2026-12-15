@@ -130,11 +130,11 @@
 <div class="decoder-answer" id="decoderAnswer" hidden></div>
 
 <h2>Which side do you fix?</h2>
-<p>PNM is the record the plans read. If the PNM side is wrong, fix it in PNM; the plans pull a fresh copy of the provider file every day, so a corrected record reaches them. If the claim side is wrong, fix your billing setup so the claim carries what PNM has. What does not work is resending the same claim unchanged. It meets the same two records and denies the same way.</p>
+<p>PNM is the record the plans read. If the PNM side is wrong, fix it in PNM. The plans pull a fresh copy of the provider file every day, but a change you make in PNM may need ODM approval before it flows to them, and plan guidance puts that approval at up to 14 business days. Make the change early, and confirm it shows approved in PNM before you rebill. If the claim side is wrong, fix your billing setup so the claim carries what PNM has. What does not work is resending the same claim unchanged. It meets the same two records and denies the same way.</p>
 <p>And the clock is kinder than it feels. Ohio allows 365 days from the date of service to file, correct, and resubmit claims, and the managed care plans follow the same limit (Ohio Administrative Code 5160-1-19; Molina's Ohio Medicaid provider manual matches it). A mismatch found today is fixable, not lost money. Fix the record first, then rebill.</p>
 
 <h2>Sources</h2>
-<p class="src-list">Ohio Department of Medicaid, Provider Network Management system of record guidance (PNM became the system of record for provider data on February 15, 2023, and the managed care plans reconcile against it). Ohio Department of Medicaid provider notice, October 2023: if the data in the PNM module does not match the data on the submitted claim, claims will be denied for payment. Ohio Administrative Code 5160-1-17.2(F), provider change reporting within 30 days, address and service locations included. Ohio Administrative Code 5160-1-19, timely filing at 365 days from the date of service. Molina Healthcare of Ohio, Medicaid provider manual, claim submission and corrected claim windows.</p>
+<p class="src-list">Ohio Department of Medicaid, Provider Network Management system of record guidance (PNM became the system of record for provider data on February 15, 2023, and the managed care plans reconcile against it). Ohio Department of Medicaid provider notice, October 2023: if the data in the PNM module does not match the data on the submitted claim, claims will be denied for payment. Ohio Administrative Code 5160-1-17.2(F), provider change reporting within 30 days, address and service locations included. Ohio Administrative Code 5160-1-19, timely filing at 365 days from the date of service. Molina Healthcare of Ohio, 2026 MyCare Ohio provider manual, timely filing and corrected claim windows. AmeriHealth Caritas Ohio provider newsletter, July 2025: the plans reconcile against the PNM provider file, and ODM approval of a PNM change can take up to 14 business days before the change reaches the plans.</p>
 <p>This checker is a free tool from Boswell Consulting Agency. It is general information for Ohio Medicaid providers, not legal advice, and it does not replace reading your own record in PNM. See the <a href="/tools.html">other free tools</a> for rate, insurance, and startup checks.</p>
 </div>
 </div></section>
@@ -218,8 +218,8 @@
 
   var FIELDS = [
     { label: "Legal business name", p: "p_name", c: "c_name", kind: "text", core: true },
-    { label: "Billing NPI", p: "p_npi", c: "c_npi", kind: "digits", core: true },
-    { label: "Taxonomy code", p: "p_tax", c: "c_tax", kind: "text", core: true },
+    { label: "Billing NPI", p: "p_npi", c: "c_npi", kind: "digits", fmt: "npi", core: true },
+    { label: "Taxonomy code", p: "p_tax", c: "c_tax", kind: "text", fmt: "tax", core: true },
     { label: "Billing (pay-to) street address", p: "p_bill_street", c: "c_bill_street", kind: "text", core: true },
     { label: "Billing city", p: "p_bill_city", c: "c_bill_city", kind: "text", core: true },
     { label: "Billing ZIP code", p: "p_bill_zip", c: "c_bill_zip", kind: "zip", core: true },
@@ -248,7 +248,11 @@
     }
     var pn = f.kind === "digits" ? pv.replace(/\D/g, "") : normText(pv);
     var cn = f.kind === "digits" ? cv.replace(/\D/g, "") : normText(cv);
-    if (pn === cn) return { label: f.label, status: "ok", text: "Match." };
+    if (pn === cn) {
+      if (f.fmt === "npi" && pn.length !== 10) return { label: f.label, status: "check", text: "The two sides agree, but an NPI is 10 digits and this value has " + pn.length + ".", fix: "Both records may be carrying the same wrong value. Check the NPI itself against your enrollment record." };
+      if (f.fmt === "tax" && pn.replace(/ /g, "").length !== 10) return { label: f.label, status: "check", text: "The two sides agree, but a taxonomy code is 10 characters and this value has " + pn.replace(/ /g, "").length + ".", fix: "Both records may be carrying the same wrong value. Check the taxonomy itself against your enrollment record." };
+      return { label: f.label, status: "ok", text: "Match." };
+    }
     return { label: f.label, status: "fix", text: "These do not match.", vals: "PNM: " + pv + " | Claim: " + cv, fix: "Decide which value is correct. If PNM is wrong, fix it in PNM. If the claim is wrong, fix your billing setup so the claim carries what PNM has." };
   }
 
@@ -295,7 +299,7 @@
       if (r.fix) { var fx = document.createElement("span"); fx.className = "fixline"; fx.textContent = r.fix; li.appendChild(fx); }
       list.appendChild(li);
     });
-    document.getElementById("pnmNote").textContent = "PNM is the record the plans read, and they pull a fresh copy of it every day. Fix the wrong side, let the record settle, then rebill. Resending an unchanged claim against the same two records denies the same way.";
+    document.getElementById("pnmNote").textContent = "PNM is the record the plans read. They pull a fresh copy of it every day, but a change you make may need ODM approval before it flows, and that can take up to 14 business days. Fix the wrong side, confirm the change shows approved in PNM, then rebill. Resending an unchanged claim against the same two records denies the same way.";
     box.hidden = false;
     box.scrollIntoView({ behavior: "smooth", block: "start" });
     if (!fired) {
