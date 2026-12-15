@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QBFKWWVNK5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QBFKWWVNK5');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free Ohio PNM match checker for Medicaid providers. Compare your PNM provider record against what your claims carry, field by field, and find the mismatch that denies Ohio Medicaid managed care claims.">
+<title>Ohio PNM Match Checker | Boswell Consulting Agency</title>
+<link rel="canonical" href="https://boswellconsultingagency.com/ohio-pnm-match-checker.html">
+<meta property="og:title" content="Ohio PNM Match Checker | Boswell Consulting Agency">
+<meta property="og:description" content="Free checker: line up your Ohio Medicaid PNM provider record against your claim data and name every mismatch before the next claim goes out.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .pnm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  @media (max-width: 900px) { .pnm-cols { grid-template-columns: 1fr; } }
+  .pnm-col h2 { margin-top: 0; font-size: 1.25rem; }
+  .pnm-results { background: var(--navy-800); color: var(--paper); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); margin-top: 2rem; }
+  .pnm-results h3 { color: var(--paper); margin-top: 0; }
+  .pnm-results .ic-summary { font-family: var(--font-display); font-size: 1.3rem; color: var(--paper); line-height: 1.25; margin: 0.2rem 0 0.6rem; }
+  .match-list { list-style: none; margin: 0.4rem 0 0.6rem; padding: 0; }
+  .match-list li { padding: 0.6rem 0; border-bottom: 1px solid var(--line-dark); font-size: 0.95rem; }
+  .match-list li:last-child { border-bottom: none; }
+  .tag { display: inline-block; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; padding: 0.1rem 0.5rem; border-radius: 999px; margin-right: 0.5rem; vertical-align: 1px; }
+  .tag--ok { background: #1e6b4f; color: #fff; }
+  .tag--fix { background: #a33b2e; color: #fff; }
+  .tag--check { background: var(--brass-400); color: var(--navy-900); }
+  .match-list .vals { display: block; font-size: 0.86rem; color: var(--brass-300); margin-top: 0.25rem; }
+  .match-list .fixline { display: block; margin-top: 0.25rem; }
+  .decoder-answer { border-left: 3px solid var(--brass-400); padding: 0.4rem 0 0.4rem 0.9rem; margin-top: 1rem; }
+  .src-list { font-size: 0.88rem; color: var(--ink-soft, #555); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="top">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Boswell Consulting Agency LLC, home">
+      <span class="brand__mark" aria-hidden="true">B</span>
+      <span>
+        <span class="brand__name">Boswell Consulting Agency LLC</span>
+        <span class="brand__tag">Strategy and Innovation</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/kits.html">Generator</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/billing-services.html">Billing Services</a></li>
+        <li><a href="/tools.html" aria-current="page">Free Tools</a></li>
+        <li><a href="/articles/">Library</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a class="btn btn--primary" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><span class="eyebrow">Free tool</span><h1>Ohio PNM match checker</h1><p>Ohio Medicaid runs every provider record through PNM, the Provider Network Management module. Since February 15, 2023, PNM is the state's system of record for provider data, and the managed care plans, Molina included, take your provider data from PNM, not from anything you sent the plan directly. The Ohio Department of Medicaid's own notice to providers says it plainly: if your data in the PNM module does not match the data on your submitted claim, your claims will be denied for payment.</p><p>This checker puts the two records side by side. Enter what PNM has on file on the left and what your claims carry on the right. It lines them up field by field and names every mismatch, in plain words, with the side to fix. Nothing you enter leaves your browser.</p><p>One limit, stated up front: the checker compares what you enter. It cannot read your PNM record and it cannot change it. Only you can edit your record in PNM. What it does is tell you exactly which field disagrees, before another claim goes out against the same bad match.</p></div></section>
+
+<section class="section"><div class="container">
+<form class="form" id="pnmForm" onsubmit="return false;">
+<div class="pnm-cols">
+<div class="pnm-col">
+<h2>What PNM has on file</h2>
+<div class="form__group"><label for="p_name">Legal business name</label><input type="text" id="p_name" autocomplete="off"><p class="form__hint">The name on your PNM provider record, exactly as it reads there.</p></div>
+<div class="form__group"><label for="p_npi">Billing NPI</label><input type="text" id="p_npi" inputmode="numeric" autocomplete="off"></div>
+<div class="form__group"><label for="p_tax">Taxonomy code</label><input type="text" id="p_tax" autocomplete="off"><p class="form__hint">The taxonomy on your PNM record for the services you bill.</p></div>
+<div class="form__group"><label for="p_bill_street">Billing (pay-to) street address</label><input type="text" id="p_bill_street" autocomplete="off"></div>
+<div class="form__group"><label for="p_bill_city">Billing city</label><input type="text" id="p_bill_city" autocomplete="off"></div>
+<div class="form__group"><label for="p_bill_zip">Billing ZIP code</label><input type="text" id="p_bill_zip" inputmode="numeric" autocomplete="off"><p class="form__hint">Enter the ZIP as PNM shows it, with the last four digits if they are there.</p></div>
+<div class="form__group"><label for="p_svc_street">Service location street address</label><input type="text" id="p_svc_street" autocomplete="off"><p class="form__hint">The location PNM lists for where services are rendered. If PNM lists more than one, enter the one you bill from most.</p></div>
+<div class="form__group"><label for="p_svc_city">Service location city</label><input type="text" id="p_svc_city" autocomplete="off"></div>
+<div class="form__group"><label for="p_svc_zip">Service location ZIP code</label><input type="text" id="p_svc_zip" inputmode="numeric" autocomplete="off"></div>
+<div class="form__group"><label for="p_mail_street">Mailing street address (optional)</label><input type="text" id="p_mail_street" autocomplete="off"></div>
+<div class="form__group"><label for="p_mail_city">Mailing city (optional)</label><input type="text" id="p_mail_city" autocomplete="off"></div>
+<div class="form__group"><label for="p_mail_zip">Mailing ZIP code (optional)</label><input type="text" id="p_mail_zip" inputmode="numeric" autocomplete="off"></div>
+</div>
+<div class="pnm-col">
+<h2>What your claims carry</h2>
+<div class="form__group"><label for="c_name">Billing provider name on the claim</label><input type="text" id="c_name" autocomplete="off"><p class="form__hint">The name your billing system puts on the claim, exactly as it goes out.</p></div>
+<div class="form__group"><label for="c_npi">Billing NPI on the claim</label><input type="text" id="c_npi" inputmode="numeric" autocomplete="off"></div>
+<div class="form__group"><label for="c_tax">Taxonomy on the claim</label><input type="text" id="c_tax" autocomplete="off"></div>
+<div class="form__group"><label for="c_bill_street">Billing address on the claim, street</label><input type="text" id="c_bill_street" autocomplete="off"><p class="form__hint">Loop 2010AA on an 837 claim, or box 33 on a CMS-1500.</p></div>
+<div class="form__group"><label for="c_bill_city">Billing city on the claim</label><input type="text" id="c_bill_city" autocomplete="off"></div>
+<div class="form__group"><label for="c_bill_zip">Billing ZIP on the claim</label><input type="text" id="c_bill_zip" inputmode="numeric" autocomplete="off"></div>
+<div class="form__group"><label for="c_svc_street">Service location on the claim, street</label><input type="text" id="c_svc_street" autocomplete="off"><p class="form__hint">The service facility location your claim carries, where the claim asks for one.</p></div>
+<div class="form__group"><label for="c_svc_city">Service location city on the claim</label><input type="text" id="c_svc_city" autocomplete="off"></div>
+<div class="form__group"><label for="c_svc_zip">Service location ZIP on the claim</label><input type="text" id="c_svc_zip" inputmode="numeric" autocomplete="off"></div>
+<div class="form__group"><label for="c_mail_street">Mailing street address on the claim (optional)</label><input type="text" id="c_mail_street" autocomplete="off"><p class="form__hint">Most claims do not carry a mailing address. Leave this blank if yours do not; the mailing fields are only compared when both sides carry them.</p></div>
+<div class="form__group"><label for="c_mail_city">Mailing city on the claim (optional)</label><input type="text" id="c_mail_city" autocomplete="off"></div>
+<div class="form__group"><label for="c_mail_zip">Mailing ZIP on the claim (optional)</label><input type="text" id="c_mail_zip" inputmode="numeric" autocomplete="off"></div>
+</div>
+</div>
+
+<h2 style="margin-top:2.5rem;">Three checks behind the fields</h2>
+<div class="form__group"><label for="q_affil">Are the caregivers who delivered the services affiliated to your agency in PNM for those dates?</label><select id="q_affil"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No, or I am not sure</option></select><p class="form__hint">ODM names affiliations as one of the data points that has to line up between PNM and the claim.</p></div>
+<div class="form__group"><label for="q_update">Did you report your last address or location change in PNM within 30 days of the change?</label><select id="q_update"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No, or I am not sure</option></select><p class="form__hint">Ohio Administrative Code 5160-1-17.2(F) requires providers to tell ODM about changes, address and service locations included, within 30 days.</p></div>
+<div class="form__group"><label for="q_zip4">Do your claims carry the full ZIP+4 where PNM has one, not just the 5 digit ZIP?</label><select id="q_zip4"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No, or I am not sure</option></select></div>
+
+<p style="margin-top:1.5rem;"><button class="btn btn--primary" type="button" id="pnmCompare">Compare the two records</button></p>
+</form>
+
+<div class="pnm-results" id="pnmResults" hidden>
+<h3>Your comparison</h3>
+<p class="ic-summary" id="pnmSummary"></p>
+<ul class="match-list" id="pnmList"></ul>
+<p id="pnmNote"></p>
+</div>
+
+<div class="prose" style="margin-top:3rem;">
+<h2>The denial wording, in plain words</h2>
+<p>Providers describe the same failure different ways because each claim can come back with different wording. Pick the message closest to the one on your remittance or claim status and read what it means and where the fix sits. If your wording is not here, compare the two records above first; most Ohio mismatch denials trace back to one of the fields on this page.</p>
+<div class="form__group"><label for="decoderPick">The message on your claim</label><select id="decoderPick"><option value="">Choose one</option><option value="addr_provider">The address did not match (about my agency)</option><option value="addr_member">Member mismatch, or the member's address did not match</option><option value="rendering_affil">Rendering NPI not affiliated with the billing agency</option><option value="not_enrolled">Provider not found, not enrolled, or not active for the date of service</option><option value="taxonomy">Specialty or taxonomy did not match</option><option value="timely">Timely filing, claim received too late</option></select></div>
+<div class="decoder-answer" id="decoderAnswer" hidden></div>
+
+<h2>Which side do you fix?</h2>
+<p>PNM is the record the plans read. If the PNM side is wrong, fix it in PNM; the plans pull a fresh copy of the provider file every day, so a corrected record reaches them. If the claim side is wrong, fix your billing setup so the claim carries what PNM has. What does not work is resending the same claim unchanged. It meets the same two records and denies the same way.</p>
+<p>And the clock is kinder than it feels. Ohio allows 365 days from the date of service to file, correct, and resubmit claims, and the managed care plans follow the same limit (Ohio Administrative Code 5160-1-19; Molina's Ohio Medicaid provider manual matches it). A mismatch found today is fixable, not lost money. Fix the record first, then rebill.</p>
+
+<h2>Sources</h2>
+<p class="src-list">Ohio Department of Medicaid, Provider Network Management system of record guidance (PNM became the system of record for provider data on February 15, 2023, and the managed care plans reconcile against it). Ohio Department of Medicaid provider notice, October 2023: if the data in the PNM module does not match the data on the submitted claim, claims will be denied for payment. Ohio Administrative Code 5160-1-17.2(F), provider change reporting within 30 days, address and service locations included. Ohio Administrative Code 5160-1-19, timely filing at 365 days from the date of service. Molina Healthcare of Ohio, Medicaid provider manual, claim submission and corrected claim windows.</p>
+<p>This checker is a free tool from Boswell Consulting Agency. It is general information for Ohio Medicaid providers, not legal advice, and it does not replace reading your own record in PNM. See the <a href="/tools.html">other free tools</a> for rate, insurance, and startup checks.</p>
+</div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Boswell Consulting Agency LLC, home">
+          <span class="brand__mark" aria-hidden="true">B</span>
+          <span>
+            <span class="brand__name">Boswell Consulting Agency LLC</span>
+            <span class="brand__tag">Strategy and Innovation</span>
+          </span>
+        </a>
+        <p>I help home care and home health agency owners get licensed, stay compliant, and fix operations problems, with systems built in filing order.</p>
+      </div>
+      <div>
+        <h2>Practice</h2>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/research.html">Research</a></li>
+          <li><a href="/reviews.html">Reviews</a></li>
+          <li><a href="/articles/">Library</a></li>
+          <li><a href="/videos.html">Videos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/kits.html">Manual and Template Generator</a></li>
+          <li><a href="/packet-build.html">Done-for-you packet builds</a></li>
+          <li><a href="/billing-services.html">Billing services</a></li>
+          <li><a href="/tools.html">Free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/government-contracting.html">Government contracting</a></li>
+          <li><a href="/capability.html">Capability statement</a></li>
+          <li><a href="/teaming.html">Teaming</a></li>
+          <li><a href="/states/">Free state previews</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Boswell Consulting Agency LLC, Petersburg, Virginia</span>
+      <span>DrBoswell@boswellconsultingagency.com | boswellconsultingagency.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var header = document.querySelector('.site-header');
+  var toggle = document.querySelector('.nav-toggle');
+  toggle.addEventListener('click', function () {
+    var open = header.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>
+
+<script>
+(function () {
+  var ABBR = { ST: "STREET", AVE: "AVENUE", BLVD: "BOULEVARD", RD: "ROAD", DR: "DRIVE", LN: "LANE", CT: "COURT", PL: "PLACE", STE: "SUITE", APT: "APARTMENT", HWY: "HIGHWAY", PKWY: "PARKWAY", CIR: "CIRCLE", TER: "TERRACE", TRL: "TRAIL" };
+  function normText(v) {
+    if (!v) return "";
+    var s = String(v).toUpperCase().replace(/[.,#]/g, " ").replace(/\s+/g, " ").trim();
+    var parts = s.split(" ");
+    for (var i = 0; i < parts.length; i++) { if (ABBR[parts[i]]) parts[i] = ABBR[parts[i]]; }
+    return parts.join(" ");
+  }
+  function zipParts(v) {
+    var d = String(v || "").replace(/\D/g, "");
+    return { z5: d.slice(0, 5), z4: d.length >= 9 ? d.slice(5, 9) : "", raw: d };
+  }
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+
+  var FIELDS = [
+    { label: "Legal business name", p: "p_name", c: "c_name", kind: "text", core: true },
+    { label: "Billing NPI", p: "p_npi", c: "c_npi", kind: "digits", core: true },
+    { label: "Taxonomy code", p: "p_tax", c: "c_tax", kind: "text", core: true },
+    { label: "Billing (pay-to) street address", p: "p_bill_street", c: "c_bill_street", kind: "text", core: true },
+    { label: "Billing city", p: "p_bill_city", c: "c_bill_city", kind: "text", core: true },
+    { label: "Billing ZIP code", p: "p_bill_zip", c: "c_bill_zip", kind: "zip", core: true },
+    { label: "Service location street address", p: "p_svc_street", c: "c_svc_street", kind: "text", core: true },
+    { label: "Service location city", p: "p_svc_city", c: "c_svc_city", kind: "text", core: true },
+    { label: "Service location ZIP code", p: "p_svc_zip", c: "c_svc_zip", kind: "zip", core: true },
+    { label: "Mailing street address", p: "p_mail_street", c: "c_mail_street", kind: "text", core: false },
+    { label: "Mailing city", p: "p_mail_city", c: "c_mail_city", kind: "text", core: false },
+    { label: "Mailing ZIP code", p: "p_mail_zip", c: "c_mail_zip", kind: "zip", core: false }
+  ];
+
+  function compareField(f) {
+    var pv = val(f.p), cv = val(f.c);
+    if (!pv && !cv) return null;
+    if (!f.core && (!pv || !cv)) return null;
+    if (!pv || !cv) {
+      return { label: f.label, status: "fix", text: "One side is blank.",
+        vals: "PNM: " + (pv || "(blank)") + " | Claim: " + (cv || "(blank)"),
+        fix: "Fill the blank side so the two records carry the same value. A claim field the PNM record has, or a PNM field the claim needs, will not match empty." };
+    }
+    if (f.kind === "zip") {
+      var pz = zipParts(pv), cz = zipParts(cv);
+      if (pz.z5 !== cz.z5) return { label: f.label, status: "fix", text: "The ZIP codes do not match.", vals: "PNM: " + pv + " | Claim: " + cv, fix: "One of these ZIP codes is wrong. Check the address itself, then make the wrong side match the right one." };
+      if (pz.z4 !== cz.z4) return { label: f.label, status: "check", text: "The 5 digit ZIP matches, but the last four digits differ or are missing on one side.", vals: "PNM: " + pv + " | Claim: " + cv, fix: "Carry the full ZIP+4 on the claim exactly as PNM shows it. This small difference denies claims." };
+      return { label: f.label, status: "ok", text: "Match." };
+    }
+    var pn = f.kind === "digits" ? pv.replace(/\D/g, "") : normText(pv);
+    var cn = f.kind === "digits" ? cv.replace(/\D/g, "") : normText(cv);
+    if (pn === cn) return { label: f.label, status: "ok", text: "Match." };
+    return { label: f.label, status: "fix", text: "These do not match.", vals: "PNM: " + pv + " | Claim: " + cv, fix: "Decide which value is correct. If PNM is wrong, fix it in PNM. If the claim is wrong, fix your billing setup so the claim carries what PNM has." };
+  }
+
+  var QUESTIONS = [
+    { id: "q_affil", good: "Caregiver affiliations confirmed in PNM.", bad: "Caregiver affiliations are not confirmed in PNM.", fix: "Affiliate every rendering caregiver to your agency in PNM, with dates that cover the dates of service, before you rebill. A rendering NPI the billing agency is not affiliated with in PNM stops the claim." },
+    { id: "q_update", good: "Change reporting inside 30 days confirmed.", bad: "The last change may not have been reported inside 30 days.", fix: "Bring the PNM record current now. Ohio rule 5160-1-17.2(F) gives you 30 days to report changes, address and service locations included, and the plans pay against what PNM holds today, not what it held when the service happened." },
+    { id: "q_zip4", good: "Claims carry the full ZIP+4.", bad: "Claims may be going out with the 5 digit ZIP only.", fix: "Set your billing system to carry the full ZIP+4 from the PNM record on every claim, billing and service location alike." }
+  ];
+
+  var fired = false;
+  document.getElementById("pnmCompare").addEventListener("click", function () {
+    var rows = [], fixCount = 0, checkCount = 0, okCount = 0, compared = 0;
+    FIELDS.forEach(function (f) {
+      var r = compareField(f);
+      if (!r) return;
+      compared++;
+      if (r.status === "fix") fixCount++; else if (r.status === "check") checkCount++; else okCount++;
+      rows.push(r);
+    });
+    QUESTIONS.forEach(function (q) {
+      var v = val(q.id);
+      if (v === "no") { fixCount++; rows.push({ label: "Behind the fields", status: "fix", text: q.bad, fix: q.fix }); }
+      else if (v === "yes") { okCount++; rows.push({ label: "Behind the fields", status: "ok", text: q.good }); }
+    });
+    var box = document.getElementById("pnmResults");
+    var list = document.getElementById("pnmList");
+    list.innerHTML = "";
+    if (!compared && !rows.length) {
+      document.getElementById("pnmSummary").textContent = "Nothing to compare yet. Enter at least one field on both sides.";
+    } else {
+      document.getElementById("pnmSummary").textContent = fixCount === 0 && checkCount === 0
+        ? "Every field you entered matches. If claims are still denying, work the affiliation and update checks, then read the denial wording section below."
+        : fixCount + " item" + (fixCount === 1 ? "" : "s") + " to fix" + (checkCount ? ", " + checkCount + " to check closely" : "") + ", " + okCount + " matching.";
+    }
+    rows.forEach(function (r) {
+      var li = document.createElement("li");
+      var tag = document.createElement("span");
+      tag.className = "tag " + (r.status === "ok" ? "tag--ok" : r.status === "check" ? "tag--check" : "tag--fix");
+      tag.textContent = r.status === "ok" ? "MATCH" : r.status === "check" ? "CHECK" : "FIX";
+      li.appendChild(tag);
+      var strong = document.createElement("strong"); strong.textContent = r.label + ". "; li.appendChild(strong);
+      li.appendChild(document.createTextNode(r.text));
+      if (r.vals) { var v = document.createElement("span"); v.className = "vals"; v.textContent = r.vals; li.appendChild(v); }
+      if (r.fix) { var fx = document.createElement("span"); fx.className = "fixline"; fx.textContent = r.fix; li.appendChild(fx); }
+      list.appendChild(li);
+    });
+    document.getElementById("pnmNote").textContent = "PNM is the record the plans read, and they pull a fresh copy of it every day. Fix the wrong side, let the record settle, then rebill. Resending an unchanged claim against the same two records denies the same way.";
+    box.hidden = false;
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!fired) {
+      fired = true;
+      if (typeof gtag === "function") gtag("event", "tool_used", { tool_name: "ohio_pnm_match_checker" });
+    }
+  });
+
+  var DECODER = {
+    addr_provider: "<strong>What it means:</strong> the billing or service address on your claim does not match the address PNM holds for your agency, so the plan denied against its system of record. <strong>The fix:</strong> compare the two addresses field by field above. Fix the wrong side, in PNM if PNM is wrong, in your billing setup if the claim is wrong, then rebill.",
+    addr_member: "<strong>What it means:</strong> this one is about the client, not your agency. The member's address on the claim does not match the address the plan holds in its eligibility file. <strong>The fix:</strong> verify the member's eligibility and use the address the plan shows for the member, exactly as shown, then send a corrected claim.",
+    rendering_affil: "<strong>What it means:</strong> the caregiver's NPI on the claim is not affiliated to your billing agency in PNM for the date of service. <strong>The fix:</strong> affiliate the rendering provider to your agency in PNM with dates covering the service, then rebill.",
+    not_enrolled: "<strong>What it means:</strong> the plan found no active PNM enrollment for the billing provider on the date of service. <strong>The fix:</strong> check your enrollment status and effective dates in PNM. Services billed outside an active enrollment window are the hard version of this problem, so read the dates before you rebill.",
+    taxonomy: "<strong>What it means:</strong> the taxonomy on the claim does not match the specialty or taxonomy PNM has on file for the service. <strong>The fix:</strong> line the claim taxonomy up with the PNM record for that service, or correct the PNM specialty if the record is the wrong side, then rebill.",
+    timely: "<strong>What it means:</strong> the plan read the claim as arriving after the filing limit. <strong>The fix:</strong> Ohio allows 365 days from the date of service (Ohio Administrative Code 5160-1-19), and corrected claims run on their own window from the remittance date. Check the date of service and the date you can prove the claim was sent before you accept this one; if the claim was sent inside the window, dispute it with the submission proof."
+  };
+  document.getElementById("decoderPick").addEventListener("change", function () {
+    var box = document.getElementById("decoderAnswer");
+    var html = DECODER[this.value];
+    if (html) { box.innerHTML = html; box.hidden = false; } else { box.hidden = true; box.innerHTML = ""; }
+  });
+})();
+</script>
+
+</body>
+</html>
