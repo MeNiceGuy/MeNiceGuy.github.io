@@ -12,12 +12,73 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free Ohio PNM match checker for Medicaid providers. Compare your PNM provider record against what your claims carry, field by field, and find the mismatch that denies Ohio Medicaid managed care claims.">
+<meta name="description" content="Free Ohio PNM match checker for Ohio Medicaid providers. Compare your Provider Network Management (PNM) record against your claim data field by field, find the address, NPI, or taxonomy mismatch denying your Molina and managed care claims, and fix the right side before you rebill.">
 <title>Ohio PNM Match Checker | Boswell Consulting Agency</title>
 <link rel="canonical" href="https://boswellconsultingagency.com/ohio-pnm-match-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boswellconsultingagency.com/ohio-pnm-match-checker.html">
 <meta property="og:title" content="Ohio PNM Match Checker | Boswell Consulting Agency">
 <meta property="og:description" content="Free checker: line up your Ohio Medicaid PNM provider record against your claim data and name every mismatch before the next claim goes out.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://boswellconsultingagency.com/hero-homecare.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ohio PNM Match Checker | Boswell Consulting Agency">
+<meta name="twitter:description" content="Free checker: line up your Ohio Medicaid PNM provider record against your claim data and name every mismatch before the next claim goes out.">
+<meta name="twitter:image" content="https://boswellconsultingagency.com/hero-homecare.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Ohio PNM Match Checker",
+      "url": "https://boswellconsultingagency.com/ohio-pnm-match-checker.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Free checker that compares an Ohio Medicaid provider's PNM (Provider Network Management) record against the data on their claims, field by field, and names every mismatch that denies managed care claims.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Boswell Consulting Agency LLC", "url": "https://boswellconsultingagency.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://boswellconsultingagency.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://boswellconsultingagency.com/tools.html" },
+        { "@type": "ListItem", "position": 3, "name": "Ohio PNM Match Checker", "item": "https://boswellconsultingagency.com/ohio-pnm-match-checker.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is PNM in Ohio Medicaid?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PNM is the Provider Network Management module, Ohio Medicaid's provider enrollment system. Since February 15, 2023, it is the state's system of record for provider data, and the managed care plans take your provider data from it, not from anything you sent the plan directly." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my Ohio Medicaid claim deny because the address did not match?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The plan compared the address on your claim against the address in your PNM record and the two disagreed. The Ohio Department of Medicaid's provider notice says that if your data in the PNM module does not match the data on your submitted claim, your claims will be denied for payment. Find which side is wrong, fix that side, and rebill. Resending the same claim unchanged denies the same way." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do I have to fix and resubmit a denied Ohio Medicaid claim?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ohio allows 365 days from the date of service under Ohio Administrative Code 5160-1-19, and the managed care plans follow the same limit. A corrected claim runs on its own window: Molina's provider manual gives 365 days from the remittance date of the claim being corrected." }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast does a change in PNM reach Molina?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The plans pull a fresh copy of the provider file every day, but a change you make in PNM may need Ohio Department of Medicaid approval before it flows to the plans, and plan guidance puts that approval at up to 14 business days. Confirm the change shows approved in PNM before you rebill." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this checker read my PNM record?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. No outside tool can read your PNM record. The checker compares the values you type in, on both sides, and nothing you enter leaves your browser. Only you can view and edit your record in PNM." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -132,6 +193,18 @@
 <h2>Which side do you fix?</h2>
 <p>PNM is the record the plans read. If the PNM side is wrong, fix it in PNM. The plans pull a fresh copy of the provider file every day, but a change you make in PNM may need ODM approval before it flows to them, and plan guidance puts that approval at up to 14 business days. Make the change early, and confirm it shows approved in PNM before you rebill. If the claim side is wrong, fix your billing setup so the claim carries what PNM has. What does not work is resending the same claim unchanged. It meets the same two records and denies the same way.</p>
 <p>And the clock is kinder than it feels. Ohio allows 365 days from the date of service to file, correct, and resubmit claims, and the managed care plans follow the same limit (Ohio Administrative Code 5160-1-19; Molina's Ohio Medicaid provider manual matches it). A mismatch found today is fixable, not lost money. Fix the record first, then rebill.</p>
+
+<h2>Ohio PNM questions, answered</h2>
+<h3>What is PNM in Ohio Medicaid?</h3>
+<p>PNM is the Provider Network Management module, Ohio Medicaid's provider enrollment system. Since February 15, 2023, it is the state's system of record for provider data, and the managed care plans take your provider data from it, not from anything you sent the plan directly.</p>
+<h3>Why did my Ohio Medicaid claim deny because the address did not match?</h3>
+<p>The plan compared the address on your claim against the address in your PNM record and the two disagreed. The Ohio Department of Medicaid's provider notice says that if your data in the PNM module does not match the data on your submitted claim, your claims will be denied for payment. Find which side is wrong, fix that side, and rebill. Resending the same claim unchanged denies the same way.</p>
+<h3>How long do I have to fix and resubmit a denied Ohio Medicaid claim?</h3>
+<p>Ohio allows 365 days from the date of service under Ohio Administrative Code 5160-1-19, and the managed care plans follow the same limit. A corrected claim runs on its own window: Molina's provider manual gives 365 days from the remittance date of the claim being corrected.</p>
+<h3>How fast does a change in PNM reach Molina?</h3>
+<p>The plans pull a fresh copy of the provider file every day, but a change you make in PNM may need Ohio Department of Medicaid approval before it flows to the plans, and plan guidance puts that approval at up to 14 business days. Confirm the change shows approved in PNM before you rebill.</p>
+<h3>Can this checker read my PNM record?</h3>
+<p>No. No outside tool can read your PNM record. The checker compares the values you type in, on both sides, and nothing you enter leaves your browser. Only you can view and edit your record in PNM.</p>
 
 <h2>Sources</h2>
 <p class="src-list">Ohio Department of Medicaid, Provider Network Management system of record guidance (PNM became the system of record for provider data on February 15, 2023, and the managed care plans reconcile against it). Ohio Department of Medicaid provider notice, October 2023: if the data in the PNM module does not match the data on the submitted claim, claims will be denied for payment. Ohio Administrative Code 5160-1-17.2(F), provider change reporting within 30 days, address and service locations included. Ohio Administrative Code 5160-1-19, timely filing at 365 days from the date of service. Molina Healthcare of Ohio, 2026 MyCare Ohio provider manual, timely filing and corrected claim windows. AmeriHealth Caritas Ohio provider newsletter, July 2025: the plans reconcile against the PNM provider file, and ODM approval of a PNM change can take up to 14 business days before the change reaches the plans.</p>
