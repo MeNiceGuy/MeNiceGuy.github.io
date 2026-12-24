@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Ready to Start Your Home Care Agency? A Readiness Quiz | Boswell Consulting Agency</title>
+<meta name="description" content="Twelve questions, an honest score, and the exact gaps standing between you and a filed application. Built on the framework in Start Your Home Care Agency: The Operator's System by Dr. Devon Boswell.">
+<style>
+  :root{ --navy:#12263a; --navy2:#1b3a56; --gold:#c9a227; --gold2:#e3c558; --ink:#1c2733; --muted:#5a6a78; --paper:#f7f5ef; --card:#ffffff; --line:#ddd6c4; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); }
+  header{ background:var(--navy); color:#fff; padding:34px 20px 28px; text-align:center; border-bottom:5px solid var(--gold); }
+  header .brand{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--gold2); margin:0 0 10px; }
+  header h1{ margin:0 auto 10px; max-width:760px; font-size:34px; line-height:1.2; font-weight:bold; }
+  header p{ margin:0 auto; max-width:640px; font-size:16px; line-height:1.55; color:#d8e2ec; }
+  main{ max-width:760px; margin:0 auto; padding:28px 20px 60px; }
+  .progress-wrap{ margin:6px 0 22px; }
+  .progress-label{ font-size:13px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+  .progress-bar{ height:10px; background:#e7e1cf; border-radius:5px; overflow:hidden; }
+  .progress-fill{ height:100%; width:0%; background:var(--gold); transition:width .3s ease; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:26px 24px; box-shadow:0 2px 10px rgba(18,38,58,.06); }
+  .q-tag{ font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:bold; margin:0 0 8px; }
+  .q-text{ font-size:21px; line-height:1.4; margin:0 0 18px; color:var(--navy); }
+  .opt{ display:block; width:100%; text-align:left; font-family:inherit; font-size:16px; line-height:1.45; padding:13px 16px; margin:0 0 10px; background:#fbfaf6; border:1px solid var(--line); border-radius:8px; cursor:pointer; color:var(--ink); }
+  .opt:hover{ border-color:var(--gold); background:#fdf6dd; }
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+  .back-btn{ background:none; border:none; font-family:inherit; font-size:15px; color:var(--muted); cursor:pointer; padding:8px 4px; }
+  .back-btn:hover{ color:var(--navy); }
+  .hidden{ display:none; }
+  .score-big{ font-size:52px; color:var(--navy); margin:4px 0 2px; line-height:1; }
+  .score-of{ color:var(--muted); font-size:15px; margin:0 0 14px; }
+  .band{ font-size:24px; color:var(--navy); margin:0 0 10px; }
+  .band-text{ font-size:16px; line-height:1.6; margin:0 0 18px; }
+  .gaps{ margin:0 0 20px; padding:0; list-style:none; }
+  .gaps li{ padding:10px 14px; background:#fbfaf6; border-left:4px solid var(--gold); margin-bottom:8px; font-size:15px; line-height:1.5; }
+  .gaps li strong{ color:var(--navy); }
+  .doors{ display:grid; gap:12px; margin:22px 0 6px; }
+  .door{ display:block; text-decoration:none; border-radius:8px; padding:16px 18px; }
+  .door-book{ background:var(--navy); color:#fff; }
+  .door-book .door-title{ color:var(--gold2); }
+  .door-gen{ background:#fdf6dd; border:1px solid var(--gold); color:var(--navy); }
+  .door-title{ font-size:17px; font-weight:bold; display:block; margin-bottom:4px; }
+  .door-sub{ font-size:14px; line-height:1.5; display:block; opacity:.92; }
+  .fine{ font-size:13px; color:var(--muted); line-height:1.6; margin-top:18px; }
+  .restart{ margin-top:16px; background:none; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:15px; padding:10px 16px; cursor:pointer; color:var(--navy); }
+  .restart:hover{ border-color:var(--gold); }
+  footer{ text-align:center; padding:22px 20px 34px; color:var(--muted); font-size:13px; }
+  footer a{ color:var(--navy); }
+  .intro-points{ margin:0 0 20px; padding-left:20px; font-size:16px; line-height:1.7; }
+  .start-btn{ display:block; width:100%; background:var(--gold); color:var(--navy); border:none; border-radius:8px; font-family:inherit; font-size:18px; font-weight:bold; padding:15px; cursor:pointer; }
+  .start-btn:hover{ background:var(--gold2); }
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">Boswell Consulting Agency</p>
+  <h1>Are You Ready to Start Your Home Care Agency?</h1>
+  <p>Twelve questions. An honest score. And the exact gaps standing between you and a filed application, built on the framework in <em>Start Your Home Care Agency: The Operator's System</em>.</p>
+</header>
+<main>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-label" id="progressLabel">Question 1 of 12</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="card" id="introCard">
+    <p class="q-text">Before you answer</p>
+    <ul class="intro-points">
+      <li>Answer for where you actually are today, not where you plan to be next month. The score only helps if it is honest.</li>
+      <li>There are no trick questions. Every question maps to a step owners get stuck on: licensing, money, policies, getting paid, hiring, and records.</li>
+      <li>Your result names your weakest areas by name, so you leave knowing what to fix first.</li>
+    </ul>
+    <button class="start-btn" id="startBtn">Start the quiz</button>
+    <p class="fine">This is a readiness check, not licensing advice for any one state. Your state's own rules govern your application, and the quiz cannot replace them.</p>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <p class="q-tag" id="qTag"></p>
+    <p class="q-text" id="qText"></p>
+    <div id="qOpts"></div>
+    <div class="nav-row">
+      <button class="back-btn" id="backBtn">&larr; Back</button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <p class="q-tag">Your readiness score</p>
+    <p class="score-big" id="scoreBig"></p>
+    <p class="score-of">out of 24</p>
+    <p class="band" id="bandTitle"></p>
+    <p class="band-text" id="bandText"></p>
+    <div id="gapBlock">
+      <p class="q-tag">Where your gaps are</p>
+      <ul class="gaps" id="gapList"></ul>
+    </div>
+    <div class="doors">
+      <a class="door door-book" href="https://www.amazon.com/dp/B0HMMS92JY" target="_blank" rel="noopener">
+        <span class="door-title">Close the gaps with the book</span>
+        <span class="door-sub"><em>Start Your Home Care Agency: The Operator's System</em> walks through every area this quiz tests, in the order you will actually do the work.</span>
+      </a>
+      <a class="door door-gen" href="https://app.boswellconsultingagency.com" target="_blank" rel="noopener">
+        <span class="door-title">See your state's packet</span>
+        <span class="door-sub">The Manual and Template Generator builds your state's licensing packet in filing order. Pick your state and look at the preview first.</span>
+      </a>
+    </div>
+    <button class="restart" id="restartBtn">Take it again</button>
+    <p class="fine">This quiz is a readiness check built on the framework in the book. It is not licensing advice for any one state, and it does not replace your state's rules or your state's application. Dr. Devon Boswell, DBA, Boswell Consulting Agency LLC.</p>
+  </div>
+</main>
+<footer>
+  <a href="https://boswellconsultingagency.com">boswellconsultingagency.com</a> &middot; DrBoswell@boswellconsultingagency.com
+</footer>
+<script>
+var QUESTIONS = [
+  { tag:"Licensing", area:"Licensing track",
+    text:"Do you know which license or registration your state requires for the services you plan to offer?",
+    opts:[["Yes. I have read it in my state's own rules.",2],["I have a rough idea, but I have not confirmed it.",1],["Not yet.",0]],
+    gap:"You have not confirmed your licensing track. Everything else, fees, forms, timelines, hangs off this one answer, and it comes from your state's own rules, not from a forum." },
+  { tag:"Licensing", area:"Home care vs home health",
+    text:"Can you say, in one sentence, the difference between non-medical home care and home health, and which one you are building?",
+    opts:[["Yes, and I know which one I am building.",2],["I know they are different, but the line is fuzzy.",1],["No. I use the terms interchangeably.",0]],
+    gap:"The line between non-medical home care and home health decides your license, your staffing, and what you may legally do in a client's home. Blurring it is how owners file for the wrong thing." },
+  { tag:"Entity", area:"Entity and EIN",
+    text:"Is your business entity formed with your state, and has the IRS issued your EIN?",
+    opts:[["Both are done.",2],["The entity is formed. The EIN is not done yet.",1],["Neither is done.",0]],
+    gap:"Entity first, EIN second, in that order. Applications, bank accounts, and enrollment forms all ask for both, and a name that does not match across the three records slows every filing after it." },
+  { tag:"Money", area:"Startup budget",
+    text:"Have you priced your license fees, your insurance, and your first three months of operating costs into a written budget?",
+    opts:[["Yes. I have a written budget with real numbers.",2],["I have rough numbers in my head.",1],["Not yet.",0]],
+    gap:"A budget in your head is not a budget. License fees are the small part; insurance and the months before your first payment arrives are where underfunded agencies die." },
+  { tag:"Policies", area:"Policy manual",
+    text:"Do you have a policy and procedure manual, or a concrete plan to build one before you file?",
+    opts:[["The manual is built.",2],["I have a plan and a source for it.",1],["No. I had not got to that yet.",0]],
+    gap:"The policy manual is not paperwork for later. Surveyors and payers read it as the agency itself, and building it after approval means rebuilding how you already operate." },
+  { tag:"Getting paid", area:"Payer and enrollment",
+    text:"Do you know how you will get paid, private pay, Medicaid waiver, or Medicare, and what enrollment each one requires?",
+    opts:[["Yes, and I know the enrollment steps for my payer.",2],["I have picked a payer. The enrollment steps are unclear.",1],["Not yet.",0]],
+    gap:"Picking a payer is step one. Enrollment is its own application with its own clock, and owners who learn that after licensure sit licensed and unable to bill." },
+  { tag:"Hiring", area:"Caregiver screening",
+    text:"Do you know your state's background check, registry check, and training requirements for caregivers?",
+    opts:[["Yes, from my state's own rules.",2],["I have a general idea.",1],["No.",0]],
+    gap:"Screening and training rules are state specific and they are audited. Hiring your first caregiver before you know them builds your first compliance finding into your first file." },
+  { tag:"Records", area:"Visit verification and records",
+    text:"Do you know whether your payers require electronic visit verification, and how your visit records will be kept?",
+    opts:[["Yes. I know the requirement and my system for it.",2],["I have heard of EVV but have not checked my requirement.",1],["No.",0]],
+    gap:"Visit records are the proof you get paid on and the first thing an auditor asks for. Whether EVV applies to you depends on your payer and your state, and it is checkable before you file." },
+  { tag:"Licensing", area:"Timeline and sequencing",
+    text:"Do you know your state's application timeline, and what you can prepare while the application is pending?",
+    opts:[["Yes. I know the timeline and my while-you-wait list.",2],["I know roughly how long it takes.",1],["No.",0]],
+    gap:"The waiting period is working time. Owners who know the timeline use it to build policies, screening files, and referral relationships, so approval day is opening day, not starting day." },
+  { tag:"Records", area:"Client records and incidents",
+    text:"Do you have a plan for client records: who can access them, where they live, and how incidents get reported and documented?",
+    opts:[["Yes. It is written down.",2],["I have a rough plan.",1],["No.",0]],
+    gap:"An incident with no report, or a record the wrong person can open, becomes a survey finding and a liability at the same time. This plan is short to write and expensive to skip." },
+  { tag:"Clients", area:"First clients",
+    text:"Do you know where your first five clients will come from?",
+    opts:[["Yes. I can name the sources.",2],["I have general ideas.",1],["No. I figured clients come after the license.",0]],
+    gap:"Licenses do not bring clients. The agencies that open with clients lined up built their referral sources during the application, not after it." },
+  { tag:"Operations", area:"Call-out coverage",
+    text:"A caregiver calls out an hour before a shift. What happens?",
+    opts:[["I have a written coverage plan and a bench to pull from.",2],["I would work it out in the moment.",1],["I had not thought about it.",0]],
+    gap:"A missed visit is a safety event for the client and a black mark with the family and the payer. Coverage gets planned on a calm day or improvised on the worst one." }
+];
+var idx = 0, answers = [];
+var introCard = document.getElementById('introCard'), quizCard = document.getElementById('quizCard'), resultCard = document.getElementById('resultCard');
+var progressWrap = document.getElementById('progressWrap'), progressLabel = document.getElementById('progressLabel'), progressFill = document.getElementById('progressFill');
+function showQuestion(){
+  var q = QUESTIONS[idx];
+  document.getElementById('qTag').textContent = q.tag + " · Question " + (idx+1);
+  document.getElementById('qText').textContent = q.text;
+  var box = document.getElementById('qOpts'); box.innerHTML = "";
+  q.opts.forEach(function(o){
+    var b = document.createElement('button'); b.className = 'opt'; b.textContent = o[0];
+    b.onclick = function(){ answers[idx] = o[1]; idx++; if(idx < QUESTIONS.length){ showQuestion(); } else { showResult(); } };
+    box.appendChild(b);
+  });
+  document.getElementById('backBtn').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  progressLabel.textContent = "Question " + (idx+1) + " of " + QUESTIONS.length;
+  progressFill.style.width = ((idx) / QUESTIONS.length * 100) + "%";
+}
+document.getElementById('startBtn').onclick = function(){
+  introCard.classList.add('hidden'); quizCard.classList.remove('hidden'); showQuestion();
+};
+document.getElementById('backBtn').onclick = function(){ if(idx > 0){ idx--; showQuestion(); } };
+document.getElementById('restartBtn').onclick = function(){
+  idx = 0; answers = []; resultCard.classList.add('hidden'); quizCard.classList.remove('hidden'); showQuestion();
+};
+function showResult(){
+  quizCard.classList.add('hidden'); resultCard.classList.remove('hidden');
+  progressLabel.textContent = "Your result";
+  progressFill.style.width = "100%";
+  var total = answers.reduce(function(a,b){ return a+b; }, 0);
+  document.getElementById('scoreBig').textContent = total;
+  var title, text;
+  if(total <= 9){ title = "Not yet. Build the foundation first."; text = "Your answers say the interest is real and the groundwork is not. That is the cheapest stage to fix, because nothing has been filed wrong yet. Work the gaps below in order, starting with your licensing track, before you spend money on anything else."; }
+  else if(total <= 17){ title = "In motion. Real pieces in place, named gaps remain."; text = "You have done part of the groundwork, and your score shows exactly which part. The gaps below are the steps owners most often discover late, after the application is in or the first client is booked. Closing them now is faster than closing them under a deadline."; }
+  else { title = "Ready to file. Tighten the last pieces."; text = "Your groundwork is largely in place. What remains is the short list below, plus the discipline of checking each answer against your state's own current rules before you file, because rules move and the filed version is the one that counts."; }
+  document.getElementById('bandTitle').textContent = title;
+  document.getElementById('bandText').textContent = text;
+  var gaps = [];
+  QUESTIONS.forEach(function(q, i){ if(answers[i] < 2){ gaps.push({ score: answers[i], area: q.area, gap: q.gap }); } });
+  gaps.sort(function(a,b){ return a.score - b.score; });
+  var list = document.getElementById('gapList'); list.innerHTML = "";
+  if(gaps.length === 0){
+    document.getElementById('gapBlock').innerHTML = "<p class='band-text'>You scored full marks in every area. Your remaining work is verification: confirm each answer against your state's current rules, then file.</p>";
+  } else {
+    gaps.slice(0,5).forEach(function(g){
+      var li = document.createElement('li');
+      li.innerHTML = "<strong>" + g.area + ".</strong> " + g.gap;
+      list.appendChild(li);
+    });
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
