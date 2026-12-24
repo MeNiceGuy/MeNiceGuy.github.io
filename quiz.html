@@ -34,6 +34,7 @@
   .gaps{ margin:0 0 20px; padding:0; list-style:none; }
   .gaps li{ padding:10px 14px; background:#fbfaf6; border-left:4px solid var(--gold); margin-bottom:8px; font-size:15px; line-height:1.5; }
   .gaps li strong{ color:var(--navy); }
+  .gap-tool{ display:block; margin-top:5px; color:var(--navy); font-weight:bold; }
   .doors{ display:grid; gap:12px; margin:22px 0 6px; }
   .door{ display:block; text-decoration:none; border-radius:8px; padding:16px 18px; }
   .door-book{ background:var(--navy); color:#fff; }
@@ -164,6 +165,15 @@ var QUESTIONS = [
     opts:[["I have a written coverage plan and a bench to pull from.",2],["I would work it out in the moment.",1],["I had not thought about it.",0]],
     gap:"A missed visit is a safety event for the client and a black mark with the family and the payer. Coverage gets planned on a calm day or improvised on the worst one." }
 ];
+var TOOLS = {
+  "Startup budget": { name:"Home Care Agency Startup Cost Worksheet", url:"https://drboswell.gumroad.com/l/startup-cost-worksheet-free" },
+  "Policy manual": { name:"Policy Inventory Checker", url:"https://drboswell.gumroad.com/l/policy-inventory-checker" },
+  "Caregiver screening": { name:"Background Check and Exclusion Screening Packet", url:"https://drboswell.gumroad.com/l/background-check-exclusion-screening-packet" },
+  "Visit verification and records": { name:"EVV Exception Packet", url:"https://drboswell.gumroad.com/l/evv-exception-packet" },
+  "Client records and incidents": { name:"Incident and Complaint Packet", url:"https://drboswell.gumroad.com/l/incident-complaint-packet" },
+  "First clients": { name:"Referral Pipeline and Census Growth Kit", url:"https://drboswell.gumroad.com/l/referral-pipeline-census-growth-kit" },
+  "Call-out coverage": { name:"Call-Out Coverage Kit", url:"https://drboswell.gumroad.com/l/call-out-coverage-kit" }
+};
 var idx = 0, answers = [];
 var introCard = document.getElementById('introCard'), quizCard = document.getElementById('quizCard'), resultCard = document.getElementById('resultCard');
 var progressWrap = document.getElementById('progressWrap'), progressLabel = document.getElementById('progressLabel'), progressFill = document.getElementById('progressFill');
@@ -209,7 +219,8 @@ function showResult(){
   } else {
     gaps.slice(0,5).forEach(function(g){
       var li = document.createElement('li');
-      li.innerHTML = "<strong>" + g.area + ".</strong> " + g.gap;
+      var t = TOOLS[g.area];
+      li.innerHTML = "<strong>" + g.area + ".</strong> " + g.gap + (t ? " <a class='gap-tool' href='" + t.url + "' target='_blank' rel='noopener'>Free resource: " + t.name + "</a>" : "");
       list.appendChild(li);
     });
   }
